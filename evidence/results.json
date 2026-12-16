@@ -1,0 +1,664 @@
+{
+  "lab": "netlab-08-campus-ospf",
+  "packetTracer": "9.0.1.0858",
+  "sha256": {
+    "build/plan.json": "88f8a2dd7301b99afc4bbaf51313caf4a5bf7554778bec2f817ae8278d348985",
+    "lab.pkt": "938a6c019d7bf77028ee8a533883004de4678e5836e4884d7e4414e9c45da899",
+    "evidence/topology.png": "cf6f8fa59918134538cd5da24547cf19426b728c0b323ad44d0d2f2b94f150b2"
+  },
+  "packetBytes": 70853,
+  "devices": 9,
+  "links": 9,
+  "offline": {
+    "negativeTestsPassed": 7,
+    "secondBuildChanged": 0,
+    "validatorErrors": 0,
+    "validatorWarnings": 0
+  },
+  "checks": [
+    {
+      "phase": "baseline",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 9,
+        "links": 9,
+        "implicitPowerDevices": 1,
+        "matchedPortPairs": 9,
+        "addressDifferences": [],
+        "unnumbered": [],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "OSPF area 0 FULL adjacencies",
+      "source": "R1",
+      "destination": "area 0",
+      "expectation": [
+        "2.2.2.2",
+        "3.3.3.3"
+      ],
+      "actual": [
+        {
+          "router_id": "2.2.2.2",
+          "address": "10.8.250.2",
+          "local_port": "GigabitEthernet0/0",
+          "state": "FULL"
+        },
+        {
+          "router_id": "3.3.3.3",
+          "address": "10.8.250.9",
+          "local_port": "GigabitEthernet0/1",
+          "state": "FULL"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "OSPF area 0 FULL adjacencies",
+      "source": "R2",
+      "destination": "area 0",
+      "expectation": [
+        "1.1.1.1",
+        "3.3.3.3"
+      ],
+      "actual": [
+        {
+          "router_id": "1.1.1.1",
+          "address": "10.8.250.1",
+          "local_port": "GigabitEthernet0/0",
+          "state": "FULL"
+        },
+        {
+          "router_id": "3.3.3.3",
+          "address": "10.8.250.6",
+          "local_port": "GigabitEthernet0/1",
+          "state": "FULL"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "OSPF area 0 FULL adjacencies",
+      "source": "R3",
+      "destination": "area 0",
+      "expectation": [
+        "1.1.1.1",
+        "2.2.2.2"
+      ],
+      "actual": [
+        {
+          "router_id": "2.2.2.2",
+          "address": "10.8.250.5",
+          "local_port": "GigabitEthernet0/0",
+          "state": "FULL"
+        },
+        {
+          "router_id": "1.1.1.1",
+          "address": "10.8.250.10",
+          "local_port": "GigabitEthernet0/1",
+          "state": "FULL"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "OSPF service route",
+      "source": "R1",
+      "destination": "10.8.30.0/24",
+      "expectation": "via 10.8.250.9",
+      "actual": [
+        {
+          "prefix": "10.8.30.0/24",
+          "protocol": "O",
+          "protocol_name": "OSPF",
+          "next_hop": "10.8.250.9",
+          "interface": "GigabitEthernet0/1",
+          "admin_distance": 110,
+          "metric": 2
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.8.30.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.8.30.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.8.30.10",
+      "expectation": "retrieve netlab-08-SRV1",
+      "actual": {
+        "url": "http://10.8.30.10",
+        "text": "netlab-08-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "ICMP",
+      "source": "PC2",
+      "destination": "10.8.30.10",
+      "expectation": "echo replies",
+      "actual": "PC2 → 10.8.30.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "HTTP",
+      "source": "PC2",
+      "destination": "http://10.8.30.10",
+      "expectation": "retrieve netlab-08-SRV1",
+      "actual": {
+        "url": "http://10.8.30.10",
+        "text": "netlab-08-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "interface state",
+      "source": "R1",
+      "destination": "GigabitEthernet0/1",
+      "expectation": "administratively down",
+      "actual": [
+        "GigabitEthernet0/1     10.8.250.10     YES manual administratively down down "
+      ],
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "OSPF area 0 FULL adjacencies",
+      "source": "R1",
+      "destination": "area 0",
+      "expectation": [
+        "2.2.2.2"
+      ],
+      "actual": [
+        {
+          "router_id": "2.2.2.2",
+          "address": "10.8.250.2",
+          "local_port": "GigabitEthernet0/0",
+          "state": "FULL"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "OSPF area 0 FULL adjacencies",
+      "source": "R2",
+      "destination": "area 0",
+      "expectation": [
+        "1.1.1.1",
+        "3.3.3.3"
+      ],
+      "actual": [
+        {
+          "router_id": "1.1.1.1",
+          "address": "10.8.250.1",
+          "local_port": "GigabitEthernet0/0",
+          "state": "FULL"
+        },
+        {
+          "router_id": "3.3.3.3",
+          "address": "10.8.250.6",
+          "local_port": "GigabitEthernet0/1",
+          "state": "FULL"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "OSPF area 0 FULL adjacencies",
+      "source": "R3",
+      "destination": "area 0",
+      "expectation": [
+        "2.2.2.2"
+      ],
+      "actual": [
+        {
+          "router_id": "2.2.2.2",
+          "address": "10.8.250.5",
+          "local_port": "GigabitEthernet0/0",
+          "state": "FULL"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "OSPF service route",
+      "source": "R1",
+      "destination": "10.8.30.0/24",
+      "expectation": "via 10.8.250.2",
+      "actual": [
+        {
+          "prefix": "10.8.30.0/24",
+          "protocol": "O",
+          "protocol_name": "OSPF",
+          "next_hop": "10.8.250.2",
+          "interface": "GigabitEthernet0/0",
+          "admin_distance": 110,
+          "metric": 3
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.8.30.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.8.30.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.8.30.10",
+      "expectation": "retrieve netlab-08-SRV1",
+      "actual": {
+        "url": "http://10.8.30.10",
+        "text": "netlab-08-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "interface state",
+      "source": "R1",
+      "destination": "GigabitEthernet0/1",
+      "expectation": "up/up",
+      "actual": [
+        "GigabitEthernet0/1     10.8.250.10     YES manual up                    up "
+      ],
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 9,
+        "links": 9,
+        "implicitPowerDevices": 1,
+        "matchedPortPairs": 9,
+        "addressDifferences": [],
+        "unnumbered": [],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "OSPF area 0 FULL adjacencies",
+      "source": "R1",
+      "destination": "area 0",
+      "expectation": [
+        "2.2.2.2",
+        "3.3.3.3"
+      ],
+      "actual": [
+        {
+          "router_id": "2.2.2.2",
+          "address": "10.8.250.2",
+          "local_port": "GigabitEthernet0/0",
+          "state": "FULL"
+        },
+        {
+          "router_id": "3.3.3.3",
+          "address": "10.8.250.9",
+          "local_port": "GigabitEthernet0/1",
+          "state": "FULL"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "OSPF area 0 FULL adjacencies",
+      "source": "R2",
+      "destination": "area 0",
+      "expectation": [
+        "1.1.1.1",
+        "3.3.3.3"
+      ],
+      "actual": [
+        {
+          "router_id": "1.1.1.1",
+          "address": "10.8.250.1",
+          "local_port": "GigabitEthernet0/0",
+          "state": "FULL"
+        },
+        {
+          "router_id": "3.3.3.3",
+          "address": "10.8.250.6",
+          "local_port": "GigabitEthernet0/1",
+          "state": "FULL"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "OSPF area 0 FULL adjacencies",
+      "source": "R3",
+      "destination": "area 0",
+      "expectation": [
+        "1.1.1.1",
+        "2.2.2.2"
+      ],
+      "actual": [
+        {
+          "router_id": "2.2.2.2",
+          "address": "10.8.250.5",
+          "local_port": "GigabitEthernet0/0",
+          "state": "FULL"
+        },
+        {
+          "router_id": "1.1.1.1",
+          "address": "10.8.250.10",
+          "local_port": "GigabitEthernet0/1",
+          "state": "FULL"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "OSPF service route",
+      "source": "R1",
+      "destination": "10.8.30.0/24",
+      "expectation": "via 10.8.250.9",
+      "actual": [
+        {
+          "prefix": "10.8.30.0/24",
+          "protocol": "O",
+          "protocol_name": "OSPF",
+          "next_hop": "10.8.250.9",
+          "interface": "GigabitEthernet0/1",
+          "admin_distance": 110,
+          "metric": 2
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.8.30.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.8.30.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.8.30.10",
+      "expectation": "retrieve netlab-08-SRV1",
+      "actual": {
+        "url": "http://10.8.30.10",
+        "text": "netlab-08-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "ICMP",
+      "source": "PC2",
+      "destination": "10.8.30.10",
+      "expectation": "echo replies",
+      "actual": "PC2 → 10.8.30.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "HTTP",
+      "source": "PC2",
+      "destination": "http://10.8.30.10",
+      "expectation": "retrieve netlab-08-SRV1",
+      "actual": {
+        "url": "http://10.8.30.10",
+        "text": "netlab-08-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "startup configuration",
+      "source": "IOS",
+      "destination": "NVRAM",
+      "expectation": "all routers and switches confirm write memory",
+      "actual": [
+        [
+          "R1",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "R2",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "R3",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW1",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW2",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW3",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 9,
+        "links": 9,
+        "implicitPowerDevices": 1,
+        "matchedPortPairs": 9,
+        "addressDifferences": [],
+        "unnumbered": [],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "OSPF area 0 FULL adjacencies",
+      "source": "R1",
+      "destination": "area 0",
+      "expectation": [
+        "2.2.2.2",
+        "3.3.3.3"
+      ],
+      "actual": [
+        {
+          "router_id": "2.2.2.2",
+          "address": "10.8.250.2",
+          "local_port": "GigabitEthernet0/0",
+          "state": "FULL"
+        },
+        {
+          "router_id": "3.3.3.3",
+          "address": "10.8.250.9",
+          "local_port": "GigabitEthernet0/1",
+          "state": "FULL"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "OSPF area 0 FULL adjacencies",
+      "source": "R2",
+      "destination": "area 0",
+      "expectation": [
+        "1.1.1.1",
+        "3.3.3.3"
+      ],
+      "actual": [
+        {
+          "router_id": "1.1.1.1",
+          "address": "10.8.250.1",
+          "local_port": "GigabitEthernet0/0",
+          "state": "FULL"
+        },
+        {
+          "router_id": "3.3.3.3",
+          "address": "10.8.250.6",
+          "local_port": "GigabitEthernet0/1",
+          "state": "FULL"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "OSPF area 0 FULL adjacencies",
+      "source": "R3",
+      "destination": "area 0",
+      "expectation": [
+        "1.1.1.1",
+        "2.2.2.2"
+      ],
+      "actual": [
+        {
+          "router_id": "2.2.2.2",
+          "address": "10.8.250.5",
+          "local_port": "GigabitEthernet0/0",
+          "state": "FULL"
+        },
+        {
+          "router_id": "1.1.1.1",
+          "address": "10.8.250.10",
+          "local_port": "GigabitEthernet0/1",
+          "state": "FULL"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "OSPF service route",
+      "source": "R1",
+      "destination": "10.8.30.0/24",
+      "expectation": "via 10.8.250.9",
+      "actual": [
+        {
+          "prefix": "10.8.30.0/24",
+          "protocol": "O",
+          "protocol_name": "OSPF",
+          "next_hop": "10.8.250.9",
+          "interface": "GigabitEthernet0/1",
+          "admin_distance": 110,
+          "metric": 2
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.8.30.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.8.30.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.8.30.10",
+      "expectation": "retrieve netlab-08-SRV1",
+      "actual": {
+        "url": "http://10.8.30.10",
+        "text": "netlab-08-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "ICMP",
+      "source": "PC2",
+      "destination": "10.8.30.10",
+      "expectation": "echo replies",
+      "actual": "PC2 → 10.8.30.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "HTTP",
+      "source": "PC2",
+      "destination": "http://10.8.30.10",
+      "expectation": "retrieve netlab-08-SRV1",
+      "actual": {
+        "url": "http://10.8.30.10",
+        "text": "netlab-08-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    }
+  ]
+}
