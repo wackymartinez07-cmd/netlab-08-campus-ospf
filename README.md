@@ -111,6 +111,12 @@ pt_verify_connectivity {"from_device":"PC2","to_ip":"10.8.30.10"}
 pt_web_browser {"device":"PC2","url":"http://10.8.30.10","timeout":4}
 ```
 
+### Rebuild the editable diagram
+
+The saved project already includes a maintenance story, labeled transit networks and a direct-versus-detour diagram. On a **fresh deployment only**, load [presentation.json](presentation.json). Pass its `description` to `pt_project_metadata`, then pass each object in `notes` directly to `pt_add_note` in order. Keep the HTML intact. The labels represent this address plan; update the notes and probes together if you renumber.
+
+Layout inspiration: [separate routing blocks](https://github.com/rohaan2802/CiscoPacket_Topology/blob/HEAD/assets/diagrams/reference-topology.png).
+
 ### Persistence and scope
 
 After all normal checks pass, call `pt_cli` with `commands=["enable","write memory"]` on R1, R2, R3, SW1, SW2, SW3. Require IOS confirmation. Save with `pt_save_project(filename="lab.pkt", directory=<new absolute directory>, overwrite=false)`, check its nonzero size, then `pt_open_project(path=<absolute saved file>)`. Advance time, repeat the inventory and normal probes without setup, and capture `pt_screenshot(filename="netlab-08-campus-ospf")`. Verify project identity before restoring the clean baseline.

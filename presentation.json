@@ -1,0 +1,65 @@
+{
+  "description": "08   /   Campus routing | A second way to C\n\nStudents in two buildings depend on a service in building C. A maintenance window will interrupt one campus link.\n\nBuildings A and B need a service in C even when the A–C fiber path is unavailable. Three routers form a single OSPF area. Each advertises its LAN but sends no OSPF hellos to hosts.\n\nTest: Look for one FULL neighbor at each disconnected end and two on R2. Read the selected R1 route before testing PC1. On recovery, wait for the direct R3 next hop and FULL adjacencies before testing both buildings.\n\nExpected: All three routers had two FULL neighbors. On loss of R1 G0/1, R1 switched the service /24 from 10.8.250.9 (metric 2) to 10.8.250.2 (metric 3). PC1 retrieved netlab-08-SRV1 through R2. The direct route and both adjacencies per router returned.",
+  "notes": [
+    {
+      "x": 32,
+      "y": 35,
+      "text": "<table width=\"246\" cellspacing=\"0\" cellpadding=\"11\"><tr><td bgcolor=\"#142D48\" align=\"left\"><span style=\"font-size:12px;color:#77E0CD;font-weight:bold;\">FIELD LAB   /   08     OSPF</span><br><span style=\"font-size:19px;color:#FFFFFF;font-weight:bold;\">A second way to C</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"left\"><span style=\"font-size:14px;color:#162F49;\">Students in A need a server<br>in C. The direct cable must<br>come out for repairs.</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"left\"><span style=\"font-size:12px;color:#135A97;font-weight:bold;\">TRY IT</span><br><span style=\"font-size:14px;color:#162F49;\">Shut R1 G0/1. Check the next<br>hop, open the page from PC1<br>and restore the link.</span></td></tr></table>"
+    },
+    {
+      "x": 1596,
+      "y": 36,
+      "text": "<table width=\"272\" cellspacing=\"2\" cellpadding=\"8\"><tr><td bgcolor=\"#142D48\" colspan=\"3\" align=\"left\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">R1   /   ROUTE TO C</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">Direct</span></td><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#026C67;font-weight:bold;\">R3 →</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">Cost 2</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">Detour</span></td><td bgcolor=\"#FFF1D5\" align=\"center\"><span style=\"font-size:13px;color:#8C5007;font-weight:bold;\">R2 → R3</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">Cost 3</span></td></tr><tr><td bgcolor=\"#F0F5FA\" colspan=\"3\" align=\"left\"><span style=\"font-size:13px;color:#405B73;\">10.8.30.0/24 via 10.8.250.9<br>Backup via 10.8.250.2</span></td></tr></table>"
+    },
+    {
+      "x": 755,
+      "y": 19,
+      "text": "<table width=\"353\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#FCE9E3\" align=\"center\"><span style=\"font-size:13px;color:#9A3F28;font-weight:bold;\">TEST   /   A–C   ·   10.8.250.8/30</span></td></tr></table>"
+    },
+    {
+      "x": 444,
+      "y": 163,
+      "text": "<table width=\"260\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#FFF1D5\" align=\"center\"><span style=\"font-size:13px;color:#8C5007;font-weight:bold;\">A–B   /   10.8.250.0/30</span></td></tr></table>"
+    },
+    {
+      "x": 1165,
+      "y": 163,
+      "text": "<table width=\"260\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#FFF1D5\" align=\"center\"><span style=\"font-size:13px;color:#8C5007;font-weight:bold;\">B–C   /   10.8.250.4/30</span></td></tr></table>"
+    },
+    {
+      "x": 638,
+      "y": 254,
+      "text": "<table width=\"247\" cellspacing=\"0\" cellpadding=\"7\"><tr><td bgcolor=\"#EFEAFF\" align=\"left\"><span style=\"font-size:14px;color:#564794;font-weight:bold;\">OSPF 1   /   Area 0</span><br><span style=\"font-size:13px;color:#162F49;\">Normally two FULL peers per router</span></td></tr></table>"
+    },
+    {
+      "x": 389,
+      "y": 324,
+      "text": "<table width=\"223\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#135A97;font-weight:bold;\">A   /   Router ID 1.1.1.1</span></td></tr></table>"
+    },
+    {
+      "x": 997,
+      "y": 324,
+      "text": "<table width=\"223\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#135A97;font-weight:bold;\">B   /   Router ID 2.2.2.2</span></td></tr></table>"
+    },
+    {
+      "x": 1252,
+      "y": 324,
+      "text": "<table width=\"223\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#026C67;font-weight:bold;\">C   /   Router ID 3.3.3.3</span></td></tr></table>"
+    },
+    {
+      "x": 200,
+      "y": 615,
+      "text": "<table width=\"253\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#135A97\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">Building A   /   Student lab</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">10.8.10.11/24   ·   SW1 F0/1</span></td></tr></table>"
+    },
+    {
+      "x": 805,
+      "y": 615,
+      "text": "<table width=\"253\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#135A97\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">Building B   /   Library</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">10.8.20.11/24   ·   SW2 F0/1</span></td></tr></table>"
+    },
+    {
+      "x": 1410,
+      "y": 615,
+      "text": "<table width=\"253\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#026C67\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">Building C   /   Course portal</span></td></tr><tr><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">10.8.30.10/24   ·   SW3 F0/1</span></td></tr></table>"
+    }
+  ]
+}
